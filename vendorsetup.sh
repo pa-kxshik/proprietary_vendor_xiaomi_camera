@@ -24,6 +24,12 @@ miuicamera_apply_patch() (
         exit 0
     fi
 
+    # Some ROMs carry these changes under other subjects; applying them
+    # again duplicates the constructors.
+    if git apply --reverse --check "$patch" 2>/dev/null; then
+        exit 0
+    fi
+
     if git am -q --3way "$patch"; then
         echo "miuicamera: applied ${patch##*/} to $target_dir"
     else
